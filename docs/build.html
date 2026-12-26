@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Sohaib-Z">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build it: roaming cat toy</title>
+<meta name="description" content="Build the roaming cat toy, one 3D step at a time: what to buy, what to print, and how it goes together.">
+<meta name="theme-color" content="#123f3e">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+[hidden] { display: none !important; }
+.tabs { display: flex; gap: 4px; padding: 10px 20px; background: var(--wall); }
+.tabs button { border: 0; background: none; min-height: 44px; padding: 0 20px; border-radius: 22px; }
+.tabs button:hover { background: var(--wall-light); }
+[aria-pressed=true] { background: var(--ink) !important; color: #fff; }
+
+#build { display: grid; grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: 1fr auto; height: calc(100vh - 124px); height: calc(100dvh - 124px); min-height: 560px; }
+.stage { position: relative; overflow: hidden; background: #1f6b57; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#tip { position: absolute; left: 0; top: 0; background: var(--ink); color: #fff; padding: 4px 11px; border-radius: 4px; font-size: 0.95rem; pointer-events: none; max-width: 180px; }
+#again { position: absolute; left: 18px; bottom: 16px; }
+#loading { position: absolute; inset: 45% 0 auto; text-align: center; color: #fff; font-weight: 600; }
+.card { background: #fff; padding: 24px 26px 18px; display: flex; flex-direction: column; min-height: 0; }
+.card header { display: flex; justify-content: space-between; gap: 12px; color: var(--soft); font-size: 0.98rem; font-variant-numeric: tabular-nums; }
+.card h2 { font-size: 1.5rem; margin: 10px 0 14px; }
+.card .read { overflow: auto; flex: 1; padding-right: 6px; }
+#note p + p, #note ul + p, #note p + ul { margin-top: 9px; }
+#note ul { margin: 0; padding-left: 1.2em; }
+#danger { margin-top: 16px; padding: 12px 14px; background: #ffe2dc; color: #6b1420; border-radius: 6px; font-weight: 600; }
+#toolsHere { margin-top: 14px; color: var(--soft); }
+.go { display: grid; grid-template-columns: auto 1fr; gap: 10px; margin-top: 14px; }
+.go .button { justify-content: center; }
+.go .button:disabled { opacity: 0.35; cursor: default; }
+label.check { display: flex; gap: 11px; align-items: flex-start; min-height: 32px; cursor: pointer; }
+label.check input { width: 21px; height: 21px; margin: 2px 0 0; accent-color: var(--paint); flex: none; }
+.card label.check { margin-top: 12px; align-items: center; }
+.card label.check input { margin: 0; }
+#track { grid-column: 1 / -1; display: flex; gap: 14px; background: var(--paint-dark); color: #e4eee8; padding: 10px 20px 12px; overflow-x: auto; }
+.chapter { min-width: max-content; }
+.chapter span { display: block; font-size: 0.92rem; white-space: nowrap; margin-bottom: 5px; }
+.chapter div { display: flex; gap: 3px; }
+.chapter button { flex: 1; min-width: 11px; height: 26px; border: 0; border-radius: 3px; background: #2d6663; padding: 0; }
+.chapter button:hover { background: #5d9a94; }
+.chapter .did { background: #8fbcae; }
+.chapter .on { background: var(--oak); }
+
+.page { padding-top: 44px; padding-bottom: 20px; }
+.page h2 { margin-bottom: 14px; }
+.kits { display: inline-flex; background: #fff; border-radius: 23px; padding: 3px; margin: 20px 0 8px; }
+.kits button { border: 0; background: none; min-height: 40px; padding: 0 18px; border-radius: 20px; }
+table { border-collapse: collapse; width: 100%; margin-top: 18px; }
+th { text-align: left; font-weight: 600; }
+td, th { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td:nth-child(2), td:nth-child(3) { font-variant-numeric: tabular-nums; }
+small { display: block; color: var(--soft); font-size: 0.94rem; }
+tr.got td { opacity: 0.55; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 60px; margin-top: 52px; }
+.cols ul { padding-left: 1.1em; margin: 10px 0 0; }
+.cols li { margin-top: 5px; }
+#prints { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 34px 26px; }
+#prints img { width: 100%; height: auto; background: #1f6b57; border-radius: 6px; margin-bottom: 11px; }
+#prints h3 { margin-bottom: 4px; }
+#printNotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 26px 40px; margin-top: 22px; }
+#printNotes h3 { margin-bottom: 8px; }
+.scroll { overflow-x: auto; }
+@media (max-width: 900px) {
+  #build { grid-template-columns: 1fr; grid-template-rows: 46vh auto auto; height: auto; }
+  .stage { grid-row: 1; }
+  #track { grid-row: 2; padding: 8px 14px 10px; }
+  .card { grid-row: 3; padding: 18px 18px 22px; }
+  .go { position: sticky; bottom: 0; background: #fff; padding: 8px 0; margin-top: 10px; }
+  .cols { grid-template-columns: 1fr; }
+  .tabs { padding: 8px 10px; }
+  .tabs button { padding: 0 15px; }
+}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Pages">
+  <a class="home" href="./">Roaming cat toy</a>
+  <a href="build.html" aria-current="page">Build it</a>
+  <a href="./#inside">Look inside</a>
+  <a href="./#results">Test results</a>
+  <a href="https://github.com" data-repo="">Code on GitHub</a>
+</nav>
+<div class="tabs" role="group" aria-label="Parts of the guide"><button data-open="shop" aria-pressed="false">Buy</button><button data-open="print" aria-pressed="false">Print</button><button data-open="build" aria-pressed="true">Build</button></div>
+
+<section id="shop" class="page wrap" hidden>
+  <h2>What to buy</h2>
+  <p>Prices are in Canadian dollars, checked on December 26, 2026. Some are guesses, so check before you order. Tick things off as they arrive.</p>
+  <div class="kits" role="group" aria-label="Which build"><button data-kit="full" aria-pressed="true">Full build</button><button data-kit="small" aria-pressed="false">Start small</button><button data-kit="spares" aria-pressed="false">Full build with spares</button></div>
+  <p>The program and these steps are for the full build. Start small leaves out the heat sensor and the dock, so it needs its own changes to the program.</p>
+  <div class="scroll"><table><thead><tr><th>Part</th><th>How many</th><th>Cost</th><th>Where</th></tr></thead><tbody id="shopRows"></tbody></table></div>
+  <p id="total" style="margin-top:16px;font-weight:600"></p>
+  <div class="cols"><div><h3>Tools</h3><ul id="toolList"></ul></div><div><h3>Small stuff</h3><p style="margin-top:8px">The table counts these as packs. This is how much you really use.</p><ul id="extras"></ul></div></div>
+</section>
+
+<section id="print" class="page wrap" hidden>
+  <h2>What to print</h2>
+  <p>Everything fits on a 220 × 220 mm printer. No printer? Many libraries and makerspaces will print it for the cost of the plastic.</p>
+  <div id="printNotes"></div>
+  <ul id="prints"></ul>
+</section>
+
+<section id="build">
+  <div class="stage"><canvas id="bench" aria-label="The step in 3D. Drag to look around it."></canvas><div id="loading" role="status">Clearing the workbench…</div><div id="tip" hidden></div><button id="again" class="button quiet">Show me again</button></div>
+  <div class="card">
+    <header><span id="count"></span><span id="chapter"></span></header>
+    <h2 id="stepTitle" aria-live="polite"></h2>
+    <div class="read"><div id="note"></div><div id="danger" hidden></div><p id="toolsHere"></p></div>
+    <label class="check"><input type="checkbox" id="done"> Done</label>
+    <div class="go"><button id="back" class="button quiet">Back</button><button id="next" class="button">Next step</button></div>
+  </div>
+  <div id="track" role="navigation" aria-label="All 60 steps"></div>
+</section>
+<script type="module" src="assets/build.js"></script>
+</body>
+</html>

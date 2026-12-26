@@ -1,0 +1,41 @@
+/* Roaming cat toy by Sohaib-Z, MIT license. https://github.com/Sohaib-Z/cat-toy-robot */
+@font-face { font-family: Unbounded; src: url(fonts/unbounded.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: Atkinson; src: url(fonts/atkinson-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Atkinson; src: url(fonts/atkinson-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+/* Paint is the wall, oak is the floor, ink is everything you read.
+   The heat colours are only ever used for what the toy senses or believes. */
+:root {
+  --wall: #cfe0d8; --wall-light: #e4eee8; --paint: #1d5c5a; --paint-dark: #123f3e; --ink: #23172f; --soft: #594d63; --oak: #d8a465;
+  --heat-0: #1a0c3e; --heat-1: #601874; --heat-2: #ce3654; --heat-3: #fa9434; --heat-4: #fff0aa;
+  --line: #a9c3b8;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--wall-light); color: var(--ink); font: 400 1.0625rem/1.55 Atkinson, system-ui, sans-serif; }
+h1, h2, h3 { font-family: Unbounded, system-ui, sans-serif; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.4rem); }
+h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
+p { margin: 0; max-width: 62ch; text-wrap: pretty; }
+a { color: var(--paint); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button { font: 600 1rem/1.2 Atkinson, system-ui, sans-serif; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+canvas { display: block; touch-action: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+.button { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 22px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; }
+.button:hover { background: #3a2a4b; }
+.button.quiet { background: #fff; color: var(--ink); }
+.button.quiet:hover { background: var(--wall); }
+
+nav.top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; padding: 12px 24px; background: var(--paint-dark); color: #fff; }
+nav.top a { color: #fff; text-decoration: none; padding: 8px 0; }
+nav.top a:hover { text-decoration: underline; }
+nav.top .home { font: 600 0.95rem Unbounded, system-ui, sans-serif; margin-right: auto; letter-spacing: -0.02em; }
+nav.top [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+
+footer { background: var(--paint-dark); color: #e4eee8; padding: 36px 0 44px; margin-top: 80px; }
+footer a { color: #fff; }
+footer p + p { margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
